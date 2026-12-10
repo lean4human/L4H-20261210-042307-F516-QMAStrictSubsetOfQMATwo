@@ -24,6 +24,30 @@
           "value": "若严格包含成立，两个证明寄存器之间无纠缠的保证就能严格增强多项式时间量子验证器处理承诺问题的能力。"
         }
       },
+      "review": {
+        "boundary_cases": "Inputs outside the promise retain total circuit generation and have unrestricted acceptance. Empty promise sides and empty proof blocks are allowed. Both probability endpoints are included.",
+        "correspondence": {
+          "conclusion": "The Lean conclusion is strict set inclusion QMAStrictQMATwo.QMA ⊂ QMAStrictQMATwo.QMA2, matching the requested direction and its equivalent separation reading.",
+          "correspondence": "The one-proof witness quantifies one normalized amplitude over the combined proof block. The two-proof witness quantifies two normalized amplitudes and applies their tensor product to the same circuit.",
+          "definitions": "The source defines a promise problem by disjoint yes and no sets. The frozen target represents these pairs by PromiseProblem and defines QMA and QMA2 as sets of pairs admitting the respective verifier.",
+          "hypotheses": "The target uses an oracle-free deterministic circuit generator, the fixed H/T/CNOT gate set, zero-initialized work and output wires, and arbitrary complex unit proof amplitudes.",
+          "reviewer": "site-review-BvRrn-bpoT7EDfFYlbKH37RuMcWpZs3FE-YPRVytOKc",
+          "scope": "The review covers the frozen repository README and Target.lean, both languages in the decoded publication request, and the arXiv v1 source at PDF pages 1–4. The first strictness conjecture is a separate problem.",
+          "source_statement": "The fixed paper presents QCMA ⊆ QMA ⊆ QMA(2) and says the containments are believed strict. The frozen manuscript formulates the second strictness question on the promise domain used in Section 2."
+        },
+        "dependencies": "The Lean model uses Mathlib finite sums, complex amplitudes and TM2 uniformity, with a fixed H/T/CNOT gate encoding. The correspondence uses the Born rule, normalization and the linearity of acceptance in the density operator.",
+        "domains": "Inputs are BitString values and promise objects contain disjoint yesInstances and noInstances. Acceptance obligations are restricted to those two sets, as required for promise problems.",
+        "evidence": {
+          "audit_sha256": "ce60bcfc27b3e5a512b53adbd8ac30c1d63ffd94e760d4d553d5c4358259045d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9d182bb017401ba2a612064293202e5745930d1f158a869d93d3707e5668f424"
+        },
+        "nonvacuity": "The definitions admit normalized witnesses, including a unit amplitude on the sole zero-qubit basis string. Constant-output circuits handle trivial promises. The strict-inclusion obligation remains open in the supplied evidence.",
+        "preparer": "site-publication-163aa06805c5a78585dde5e420d8fbd5d29bdd51",
+        "reviewer": "site-review-BvRrn-bpoT7EDfFYlbKH37RuMcWpZs3FE-YPRVytOKc",
+        "source_sha256": "670ab8d723209b0545535adec27b716d88064c40d1ef1b151f032127dd12b6e1",
+        "target_digest": "254a5d1722471f1cc50ccc11f78b785a35e33b9d72f48e145623d5814f69a046"
+      },
       "source": {
         "authors": [
           "Kiera Hutton",
@@ -36,7 +60,7 @@
         "revision": "163aa06805c5a78585dde5e420d8fbd5d29bdd51",
         "sha256": "670ab8d723209b0545535adec27b716d88064c40d1ef1b151f032127dd12b6e1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "254a5d1722471f1cc50ccc11f78b785a35e33b9d72f48e145623d5814f69a046"
     }
   }
