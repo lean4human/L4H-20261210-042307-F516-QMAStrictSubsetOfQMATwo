@@ -544,7 +544,10 @@
     {"path": "skills/layer-mathesis-paper-sync/SKILL.md", "owner": "publication", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "template.d/mathesis.manifest.json", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:tools/ci/testing.py"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "template.d/mathesis.toml", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:tools/tbook/template.py"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
-    {"path": "lean/engineering/workflow-requirements.txt", "owner": "verification", "surface": "test", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:paper-policy-tests"}], "verification": {"role": "data", "roots": []}}
+    {"path": "lean/engineering/workflow-requirements.txt", "owner": "verification", "surface": "test", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:paper-policy-tests"}], "verification": {"role": "data", "roots": []}},
+    {"path": "lean/preparation/portal-publication/README.md", "owner": "verification", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/paper-proof.yml"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "lean/preparation/portal-publication/Target.lean", "owner": "verification", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/paper-proof.yml"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "lean/targets/proposition/Target.lean", "owner": "verification", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/paper-proof.yml"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}}
   ],
   "project_edges": [
     {
