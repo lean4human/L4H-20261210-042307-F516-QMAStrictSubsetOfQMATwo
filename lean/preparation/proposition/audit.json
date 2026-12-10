@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero qubits there is exactly one basis string, the empty function from Fin 0 to Bool. Assigning it amplitude one satisfies normalization for the unused second block.",
+      "clause": "strict-inclusion",
+      "conclusion": "The left-hand class is QMA and the right-hand class is QMA2. The existence of a separator is precisely the additional obligation beyond ordinary inclusion.",
+      "definitions": "Both Lean classes are sets on the same disjoint-pair type. Lean strict subset applies to those sets of verifier-recognizable promise problems.",
+      "dependencies": "The direction follows the second relation on PDF page 2, text lines 59–60. It relies on the common circuit model and on strict inclusion for Lean sets.",
+      "hypotheses": "Ordinary containment keeps the original gate list and places all original proof qubits in the first block. A polynomial-time transformation of the encoded register lengths makes the second block zero qubits.",
+      "nonvacuity": "Combining the original proof blocks into the first block only changes the encoded register-size header. The amplitudes and verifier action are preserved, so ordinary containment leaves a genuine separation question.",
+      "quantifiers": "Strict inclusion demands containment for every promise problem and a promise problem in QMA(2) outside QMA. The existential paraphrase uses the ordinary containment stated in the paper.",
+      "scope_and_credit": "The conjecture is the second strictness statement in the 2025 restatement by Hutton, Mehta, and Vukovic. Historical priority remains unverified. The first strictness statement has its own queue entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Either promise set can be empty and the empty string remains a valid input. Outside the union only the verifier-generation requirement persists.",
+      "clause": "promise-domain",
+      "conclusion": "QMA and QMA2 are classes of promise pairs. Completeness and soundness are limited to the union of the two designated subsets.",
+      "definitions": "PromiseProblem stores yesInstances and noInstances as sets of bit strings and carries a proof of their disjointness. Paper lines 176–178 supply the promise convention.",
+      "dependencies": "The class definitions use PromiseProblem and BitString. The bounded-error clauses refer directly to the yesInstances and noInstances projections.",
+      "hypotheses": "The two sets must be disjoint. They can be arbitrary subsets of binary strings and need not exhaust that universe or satisfy separate decidability assumptions.",
+      "nonvacuity": "Disjoint pairs with both sides inhabited are allowed. For example, a deterministic generator can accept the empty string and reject the singleton zero string using constant-size circuits.",
+      "quantifiers": "For each promise pair, the yes and no obligations range over their own sets. The circuit family is total on List Bool, including inputs outside either set.",
+      "scope_and_credit": "The disjoint promise-pair domain follows the authors’ definition on PDF page 3, with QMA explicitly placed on promise languages on PDF page 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For every input length, a common polynomial bound accommodates variable register lengths. Padding and ignoring extra wires preserves the bounds by the density-operator formulation.",
+      "clause": "uniform-generator",
+      "conclusion": "One uniform generator supplies the entire family of verification circuits for the promise problem, including proof registers whose sizes the generator specifies.",
+      "definitions": "IsUniform uses TM2ComputableInPolyTime on the identity encoding of BitString and the explicit Circuit.encode output. Every stack alphabet is finite.",
+      "dependencies": "The generator uses Mathlib TM2 and Circuit.encode, whose three unary register counts and explicit gate list determine the resource bound.",
+      "hypotheses": "Finite alphabets and deterministic finite control model an ordinary classical machine with the input as its only varying data. The generator and the gate model carry neither an oracle nor an advice parameter.",
+      "nonvacuity": "A machine can emit a fixed encoded circuit for every input, including an empty input or one outside the promise. The uniformity condition allows such finite generators.",
+      "quantifiers": "Each class membership chooses one verifier family and one deterministic polynomial-time machine for that family. The machine computes its circuit for every bit string.",
+      "scope_and_credit": "Definition 2.1 on PDF page 4 provides the all-input circuit generation pattern for QCMA. The Lean model uses that pattern with the quantum proof types described in the introduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "QMA permits any split of its internal proof bookkeeping. If one QMA2 block has zero qubits, its dimension is one and the unit amplitude on its sole basis string is admissible.",
+      "clause": "witnesses",
+      "conclusion": "The combined QMA block admits an arbitrary pure state, including entangled states across an internal split. The QMA2 input has the tensor-product form specified in the manuscript.",
+      "definitions": "Amplitude represents a complex vector indexed by computational basis strings. IsUnit sets the squared norm to one, and productProof multiplies coefficients from the two basis blocks.",
+      "dependencies": "QMA and QMA2 use Amplitude and IsUnit. Only QMA2 applies productProof before acceptance, using basisBlock to split each computational basis index.",
+      "hypotheses": "Witness coefficients are arbitrary complex numbers subject to normalization. The product restriction concerns the initial QMA2 witness, and circuit gates can act jointly across the blocks.",
+      "nonvacuity": "Each finite qubit register has a normalized computational basis state. The product construction therefore supplies allowable witnesses for all register sizes.",
+      "quantifiers": "On a yes-instance QMA chooses one unit amplitude and QMA2 chooses one unit amplitude in each block. On a no-instance the corresponding witness quantifiers are universal.",
+      "scope_and_credit": "The paper attributes one arbitrary quantum witness to QMA and two unentangled quantum witnesses to QMA(2) across PDF pages 1–2. The Lean definitions implement that distinction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Acceptance equal to either threshold is permitted on its respective side. An input outside both sets has no acceptance threshold.",
+      "clause": "acceptance-bounds",
+      "conclusion": "The inequalities are inclusive and have the correct orientation. Lean compares the real-valued accept expression against 2 / 3 and 1 / 3 respectively.",
+      "definitions": "QMA bounds acceptance over a unit vector on the whole proof block. QMA2 bounds acceptance on the product of the two independently normalized factors.",
+      "dependencies": "The bounds call accept on the final probability for output one. They use the normalization conditions in QMA and QMA2 and the real-number interpretation of division.",
+      "hypotheses": "The verifier must satisfy both inequalities with a uniform circuit family. The promise pair is fixed before the generator and witness quantifiers.",
+      "nonvacuity": "The thresholds leave a positive gap between accepted yes-instances and rejected no-instances. Circuits with deterministic outputs zero or one can meet the corresponding bound.",
+      "quantifiers": "For each yes-instance there exists an allowed witness with acceptance at least two thirds. For each no-instance every allowed witness has acceptance at most one third.",
+      "scope_and_credit": "Definition 2.1 gives the general completeness and soundness pattern for classical witnesses. The review records the standard bounded-error constants for quantum witnesses as formalization choices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The circuit has a designated output wire even when the proof and work registers are empty. The empty gate list leaves the initialized output at zero.",
+      "clause": "gates-and-output",
+      "conclusion": "The final sum is the probability of observing one on the designated output qubit in the computational basis, with the other wires marginalized.",
+      "definitions": "Gate.apply uses the Hadamard matrix, the phase (1+i)/√2 on bit one, and the controlled flip. The gate fold ends in the norm-square sum over basis states with last bit one.",
+      "dependencies": "The probability calculation uses initialAmplitude, the finite gate fold, and Complex.normSq. The chosen universal verifier gate set is H, T and CNOT.",
+      "hypotheses": "The input amplitude is extended by zero-initialized work and output wires. CNOT requires distinct control and target wires, and the gates may couple all registered wires.",
+      "nonvacuity": "The gate model realizes both deterministic acceptance and deterministic rejection. For instance, H followed by four T gates and H is a bit flip on the zero-initialized output.",
+      "quantifiers": "Every generated circuit is a finite list of allowed gates on its declared wires. The acceptance event is defined for every permitted normalized input witness.",
+      "scope_and_credit": "The paper’s circuit conventions on PDF page 4 include fixed universal gates, initial zero states and final partial traces. The concrete verifier gate set here is a formalization choice.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-component mixture includes every pure witness. A zero-qubit register has a one-dimensional state space, where its unit basis vector still supplies a component.",
+      "clause": "pure-and-mixed-witnesses",
+      "conclusion": "If an admissible mixed state attains the completeness bound then some component attains it. Universal soundness for pure admissible witnesses passes to every such mixture.",
+      "definitions": "QMA has all unit proof vectors and their induced mixed states. The mixed extension for QMA2 has separable density operators obtained as convex combinations of pure product states.",
+      "dependencies": "IsUnit and productProof identify the pure state families. The mathematical correspondence uses the Born rule and convexity in finite-dimensional density operators.",
+      "hypotheses": "The operators are finite-dimensional and the coefficients form a probability distribution. Acceptance is linear in the density operator because verification is unitary evolution followed by a measurement.",
+      "nonvacuity": "The pure vectors used by Lean supply physically valid proof states, and mixtures preserve these two particular threshold conditions. The pure-state clauses capture the same validity test.",
+      "quantifiers": "Every pure admissible witness gives an admissible density operator. A finite convex combination has acceptance equal to the weighted average of the component acceptances.",
+      "scope_and_credit": "Paper lines 166–170 distinguish pure unit vectors and mixed states in the computational basis. The manuscript specifies the convex extension of the two allowed witness models.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9d182bb017401ba2a612064293202e5745930d1f158a869d93d3707e5668f424",
+  "repository": "lean4human/L4H-20261210-042307-F516-QMAStrictSubsetOfQMATwo",
+  "reviewer_operation": "site-review-BvRrn-bpoT7EDfFYlbKH37RuMcWpZs3FE-YPRVytOKc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second strictness claim on PDF page 2 is paired with the promise definition on page 3 and the QMA prose and generator pattern in Definition 2.1 on page 4. The README clauses account for the promised domain, all-input uniformity, two witness choices, bounded-error quantifiers, output convention and mixed-state equivalence. The H/T/CNOT verifier gates and constant bounds are standard formalization choices. The first strictness claim and Conjecture 1.5 have independent coordinates.",
+  "source_digest": "670ab8d723209b0545535adec27b716d88064c40d1ef1b151f032127dd12b6e1",
+  "target_id": "proposition"
+}
